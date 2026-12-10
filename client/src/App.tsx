@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { SessionProvider } from './context/SessionContext';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -11,10 +11,14 @@ import { ReportLostPage } from './pages/ReportLostPage';
 import { SearchItemsPage } from './pages/SearchItemsPage';
 import { VerificationPage } from './pages/VerificationPage';
 
+const isFileProtocol = typeof window !== 'undefined' && window.location.protocol === 'file:';
+
 export function App() {
+  const Router = isFileProtocol ? HashRouter : BrowserRouter;
+
   return (
     <SessionProvider>
-      <BrowserRouter>
+      <Router>
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
@@ -29,7 +33,7 @@ export function App() {
           <Route path="/admin" element={<AdminDashboardPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </BrowserRouter>
+      </Router>
     </SessionProvider>
   );
 }

@@ -1,5 +1,6 @@
 import { signInAnonymously } from 'firebase/auth';
 import { auth, isFirebaseConfigured } from '../config/firebase';
+import { handleStandaloneRequest } from './standaloneApi';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 const TOKEN_KEY = 'findback_session_token';
@@ -72,6 +73,10 @@ export async function apiRequest<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
+  if (typeof window !== 'undefined' && window.location.protocol === 'file:') {
+    return handleStandaloneRequest<T>(path, options);
+  }
+
   const session = await ensureSessionToken();
   const headers = new Headers(options.headers);
   if (!headers.has('Content-Type') && !(options.body instanceof FormData)) {
