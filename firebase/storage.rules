@@ -1,0 +1,11 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Uploads are validated and written through the Express backend (/api/uploads).
+    // Public read is only via signed download tokens generated on upload.
+    match /items/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

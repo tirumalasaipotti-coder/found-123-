@@ -1,0 +1,13 @@
+{
+  "name": "i-lost-you-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Powered Lost & Found Platform built with React, Express, Firebase, and Google Gemini",
+  "scripts": {
+    "dev:server": "npm.cmd --prefix server run dev",
+    "dev:client": "npm.cmd --prefix client run dev",
+    "build": "npm.cmd --prefix client run build && npm.cmd --prefix server run build",
+    "start": "npm.cmd --prefix server run start",
+    "test": "npm.cmd --prefix server test && npm.cmd --prefix client test"
+  }
+}
